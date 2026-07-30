@@ -22,8 +22,13 @@ class _EvaluasiScreenState extends State<EvaluasiScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Evaluasi Fuzzy')),
-      body: FutureBuilder(
+      appBar: AppBar(
+        title: const Text('Evaluasi Fuzzy'),
+        backgroundColor: Theme.of(context).primaryColor,
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
+      body: FutureBuilder<dynamic>(
         future: _data,
         builder: (_, snap) {
           if (snap.connectionState == ConnectionState.waiting) return const LoadingWidget(message: 'Memuat evaluasi...');
@@ -32,9 +37,9 @@ class _EvaluasiScreenState extends State<EvaluasiScreen> {
           final e = ev.evaluasi;
           final f = e.fuzzyDetail;
           Color perfColor;
-          if (e.skor >= 75) perfColor = Colors.green;
-          else if (e.skor >= 50) perfColor = Colors.orange;
-          else perfColor = Colors.red;
+          if (e.skor >= 75) perfColor = Colors.green.shade700;
+          else if (e.skor >= 50) perfColor = Colors.orange.shade700;
+          else perfColor = Colors.red.shade700;
 
           return RefreshIndicator(
             onRefresh: () async => setState(() => _data = context.read<AuthProvider>().getEvaluasi()),
@@ -42,56 +47,71 @@ class _EvaluasiScreenState extends State<EvaluasiScreen> {
               padding: const EdgeInsets.all(16),
               children: [
                 Card(
+                  elevation: 4,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   child: Padding(
                     padding: const EdgeInsets.all(24),
                     child: Column(
                       children: [
-                        Text('Performa Akademik', style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 16),
+                        Text('Performa Akademik', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                        const SizedBox(height: 24),
                         Stack(
                           alignment: Alignment.center,
                           children: [
                             SizedBox(
-                              width: 120,
-                              height: 120,
+                              width: 140,
+                              height: 140,
                               child: CircularProgressIndicator(
                                 value: e.skor / 100,
-                                strokeWidth: 10,
+                                strokeWidth: 12,
                                 backgroundColor: Colors.grey.shade200,
                                 valueColor: AlwaysStoppedAnimation(perfColor),
+                                strokeCap: StrokeCap.round,
                               ),
                             ),
                             Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text('${e.skor.toStringAsFixed(1)}', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: perfColor)),
-                                const Text('/ 100', style: TextStyle(fontSize: 12)),
+                                Text(
+                                  '${e.skor.toStringAsFixed(1)}',
+                                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: perfColor,
+                                  ),
+                                ),
+                                Text(
+                                  '/ 100',
+                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey[600]),
+                                ),
                               ],
                             ),
                           ],
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 24),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
                           decoration: BoxDecoration(
-                            color: perfColor.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(20),
+                            color: perfColor.withOpacity(0.15),
+                            borderRadius: BorderRadius.circular(25),
                           ),
-                          child: Text(e.label, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: perfColor)),
+                          child: Text(e.label, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: perfColor)),
                         ),
                       ],
                     ),
                   ),
                 ),
                 if (f?.input != null) ...[
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 16),
                   Card(
+                    elevation: 4,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Input Evaluasi', style: Theme.of(context).textTheme.titleMedium),
-                          const Divider(),
+                          Text('Input Evaluasi', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                          const Divider(height: 24, thickness: 1),
                           _row('Rata-rata Nilai', '${f!.input!.rataRataNilai}'),
                           _row('IPK', '${f.input!.ipk}'),
                           _row('SKS Lulus', '${f.input!.sksLulus}'),
@@ -100,22 +120,29 @@ class _EvaluasiScreenState extends State<EvaluasiScreen> {
                     ),
                   ),
                 ],
+                const SizedBox(height: 16),
+                Text('Detail Nilai', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                Text('Detail Nilai', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                ...(ev.nilaiDetail as List).map((n) => Card(
-                  child: ListTile(
-                    title: Text(n.namaMk ?? n.kodeMk ?? '-'),
-                    subtitle: Text('${n.kodeMk}  •  ${n.sks} SKS'),
-                    trailing: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(n.nilaiHuruf ?? '-', style: const TextStyle(fontWeight: FontWeight.bold)),
-                        Text(n.nilaiAkhir?.toString() ?? '', style: const TextStyle(fontSize: 12)),
-                      ],
+                ...(ev.nilaiDetail as List).map((n) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: Card(
+                    elevation: 2,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      title: Text(n.namaMk ?? n.kodeMk ?? '-', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                      subtitle: Text('${n.kodeMk}  •  ${n.sks} SKS', style: Theme.of(context).textTheme.bodySmall),
+                      trailing: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(n.nilaiHuruf ?? '-', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                          Text(n.nilaiAkhir?.toString() ?? '', style: Theme.of(context).textTheme.bodySmall),
+                        ],
+                      ),
                     ),
                   ),
-                )),
+                )).toList(),
               ],
             ),
           );

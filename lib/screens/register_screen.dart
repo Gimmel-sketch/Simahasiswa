@@ -55,7 +55,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Theme.of(context).primaryColor.withOpacity(0.1),
+              Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+            ],
+          ),
+        ),
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
@@ -64,55 +74,68 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.person_add, size: 80, color: Theme.of(context).primaryColor),
-                  const SizedBox(height: 8),
-                  Text('Daftar Akun', style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  Icon(Icons.person_add, size: 100, color: Theme.of(context).primaryColor),
+                  const SizedBox(height: 16),
+                  Text('Daftar Akun', style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                     fontWeight: FontWeight.bold,
+                    color: Theme.of(context).primaryColor,
                   )),
-                  const SizedBox(height: 4),
-                  Text('Buat akun SiMahasiswa baru', style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Colors.grey,
+                  const SizedBox(height: 8),
+                  Text('Buat akun SiMahasiswa baru', style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: Colors.grey[700],
                   )),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 48),
                   TextFormField(
                     controller: _nameC,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'Nama Lengkap',
-                      prefixIcon: Icon(Icons.person),
-                      border: OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.person),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
                     ),
                     validator: (v) => v == null || v.isEmpty ? 'Masukkan nama lengkap' : null,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
                   TextFormField(
                     controller: _nimC,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'NIM',
-                      prefixIcon: Icon(Icons.badge),
-                      border: OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.badge),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
                     ),
                     keyboardType: TextInputType.text,
                     validator: (v) => v == null || v.isEmpty ? 'Masukkan NIM' : null,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
                   TextFormField(
                     controller: _emailC,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'Email',
-                      prefixIcon: Icon(Icons.email),
-                      border: OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.email),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
                     ),
                     keyboardType: TextInputType.emailAddress,
                     validator: (v) => v == null || v.isEmpty ? 'Masukkan email' : null,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
                   TextFormField(
                     controller: _passC,
                     obscureText: _obscurePass,
                     decoration: InputDecoration(
                       labelText: 'Password',
                       prefixIcon: const Icon(Icons.lock),
-                      border: const OutlineInputBorder(),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
                       suffixIcon: IconButton(
                         icon: Icon(_obscurePass ? Icons.visibility_off : Icons.visibility),
                         onPressed: () => setState(() => _obscurePass = !_obscurePass),
@@ -124,14 +147,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       return null;
                     },
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
                   TextFormField(
                     controller: _confirmC,
                     obscureText: _obscureConfirm,
                     decoration: InputDecoration(
                       labelText: 'Konfirmasi Password',
                       prefixIcon: const Icon(Icons.lock_outline),
-                      border: const OutlineInputBorder(),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
                       suffixIcon: IconButton(
                         icon: Icon(_obscureConfirm ? Icons.visibility_off : Icons.visibility),
                         onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
@@ -143,23 +169,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       return null;
                     },
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 32),
                   Consumer<AuthProvider>(
                     builder: (_, auth, __) => SizedBox(
                       width: double.infinity,
-                      height: 48,
+                      height: 52,
                       child: ElevatedButton(
                         onPressed: auth.isLoading ? null : _register,
+                        style: ElevatedButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          elevation: 4,
+                          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        ),
                         child: auth.isLoading
-                            ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                            : const Text('Daftar', style: TextStyle(fontSize: 16)),
+                            ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                            : const Text('Daftar'),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('Sudah punya akun? Masuk'),
+                    child: Text(
+                      'Sudah punya akun? Masuk',
+                      style: TextStyle(color: Theme.of(context).primaryColor, fontSize: 16),
+                    ),
                   ),
                 ],
               ),

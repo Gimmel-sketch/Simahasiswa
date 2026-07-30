@@ -22,7 +22,12 @@ class _NilaiScreenState extends State<NilaiScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Nilai')),
+      appBar: AppBar(
+        title: const Text('Nilai'),
+        backgroundColor: Theme.of(context).primaryColor,
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
       body: FutureBuilder(
         future: _data,
         builder: (_, snap) {
@@ -34,15 +39,18 @@ class _NilaiScreenState extends State<NilaiScreen> {
           return RefreshIndicator(
             onRefresh: () async => setState(() => _data = context.read<AuthProvider>().getNilai()),
             child: ListView(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(16),
               children: [
                 Card(
+                  elevation: 4,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Ringkasan', style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 8),
+                        Text('Ringkasan Nilai Akademik', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                        const Divider(height: 24, thickness: 1),
                         _row('Rata-rata Nilai', '${ringkasan['rata_rata_nilai']}'),
                         _row('IPK', '${ringkasan['ipk']}'),
                         _row('Total SKS Lulus', '${ringkasan['total_sks_lulus']}'),
@@ -50,22 +58,28 @@ class _NilaiScreenState extends State<NilaiScreen> {
                     ),
                   ),
                 ),
+                const SizedBox(height: 16),
+                Text('Detail Nilai per Mata Kuliah', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                Text('Detail Nilai', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                ...detail.map((n) => Card(
-                  child: ListTile(
-                    title: Text(n['nama_mk'] ?? n['kode_mk'] ?? '-'),
-                    subtitle: Text('${n['kode_mk']}  •  ${n['sks']} SKS'),
-                    trailing: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(n['nilai_huruf'] ?? '-', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                        Text(n['nilai_akhir']?.toString() ?? '', style: const TextStyle(fontSize: 12)),
-                      ],
+                ...detail.map((n) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: Card(
+                    elevation: 2,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      title: Text(n['nama_mk'] ?? n['kode_mk'] ?? '-', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                      subtitle: Text('${n['kode_mk']}  •  ${n['sks']} SKS', style: Theme.of(context).textTheme.bodySmall),
+                      trailing: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(n['nilai_huruf'] ?? '-', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                          Text(n['nilai_akhir']?.toString() ?? '', style: Theme.of(context).textTheme.bodySmall),
+                        ],
+                      ),
+                      onTap: () => _showDetail(context, n),
                     ),
-                    isThreeLine: true,
-                    onTap: () => _showDetail(context, n),
                   ),
                 )),
               ],

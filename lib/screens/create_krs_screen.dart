@@ -77,7 +77,12 @@ class _CreateKrsScreenState extends State<CreateKrsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Tambah KRS')),
+      appBar: AppBar(
+        title: const Text('Tambah KRS'),
+        backgroundColor: Theme.of(context).primaryColor,
+        foregroundColor: Colors.white, // Set icon and text color to white
+        elevation: 0, // Remove shadow
+      ),
       body: _loadingMk
           ? const LoadingWidget(message: 'Memuat data mata kuliah...')
           : Form(
@@ -87,19 +92,31 @@ class _CreateKrsScreenState extends State<CreateKrsScreen> {
                 children: [
                   TextFormField(
                     controller: _semesterC,
-                    decoration: const InputDecoration(labelText: 'Semester Tempuh', border: OutlineInputBorder()),
+                    decoration: InputDecoration(
+                      labelText: 'Semester Tempuh',
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+                    ),
                     keyboardType: TextInputType.number,
                     validator: (v) => v == null || v.isEmpty ? 'Masukkan semester' : null,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _tahunC,
-                    decoration: const InputDecoration(labelText: 'Tahun Akademik (contoh: 2024/2025)', border: OutlineInputBorder()),
+                    decoration: InputDecoration(
+                      labelText: 'Tahun Akademik (contoh: 2024/2025)',
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+                    ),
                     validator: (v) => v == null || v.isEmpty ? 'Masukkan tahun akademik' : null,
                   ),
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String>(
-                    decoration: const InputDecoration(labelText: 'Mata Kuliah', border: OutlineInputBorder()),
+                    decoration: InputDecoration(
+                      labelText: 'Mata Kuliah',
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+                    ),
                     value: _selectedKodeMk,
                     items: _mataKuliah.map<DropdownMenuItem<String>>((mk) {
                       return DropdownMenuItem(
@@ -118,22 +135,37 @@ class _CreateKrsScreenState extends State<CreateKrsScreen> {
                   ),
                   if (_selectedNamaMk != null) ...[
                     const SizedBox(height: 8),
-                    Text(_selectedNamaMk!, style: const TextStyle(color: Colors.grey)),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 8.0),
+                      child: Text(_selectedNamaMk!, style: const TextStyle(color: Colors.grey)),
+                    ),
                   ],
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _ketC,
-                    decoration: const InputDecoration(labelText: 'Keterangan (opsional)', border: OutlineInputBorder()),
+                    decoration: InputDecoration(
+                      labelText: 'Keterangan (opsional)',
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+                    ),
                     maxLines: 2,
                   ),
                   const SizedBox(height: 24),
                   SizedBox(
-                    height: 48,
+                    height: 52,
+                    width: double.infinity,
                     child: ElevatedButton(
                       onPressed: _submitting ? null : _submit,
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        elevation: 4,
+                        textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
                       child: _submitting
-                          ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Text('Simpan KRS', style: TextStyle(fontSize: 16)),
+                          ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                          : const Text('Simpan KRS'),
                     ),
                   ),
                 ],

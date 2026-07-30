@@ -43,7 +43,17 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Theme.of(context).primaryColor.withOpacity(0.1),
+              Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+            ],
+          ),
+        ),
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
@@ -52,34 +62,41 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.school, size: 80, color: Theme.of(context).primaryColor),
-                  const SizedBox(height: 8),
-                  Text('SiMahasiswa', style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  Icon(Icons.school, size: 100, color: Theme.of(context).primaryColor),
+                  const SizedBox(height: 16),
+                  Text('SiMahasiswa', style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                     fontWeight: FontWeight.bold,
+                    color: Theme.of(context).primaryColor,
                   )),
-                  const SizedBox(height: 4),
-                  Text('Aplikasi Mahasiswa', style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Colors.grey,
+                  const SizedBox(height: 8),
+                  Text('Aplikasi Mahasiswa', style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: Colors.grey[700],
                   )),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 48),
                   TextFormField(
                     controller: _emailC,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'Email',
-                      prefixIcon: Icon(Icons.email),
-                      border: OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.email),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
                     ),
                     keyboardType: TextInputType.emailAddress,
                     validator: (v) => v == null || v.isEmpty ? 'Masukkan email' : null,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
                   TextFormField(
                     controller: _passC,
                     obscureText: _obscure,
                     decoration: InputDecoration(
                       labelText: 'Password',
                       prefixIcon: const Icon(Icons.lock),
-                      border: const OutlineInputBorder(),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
                       suffixIcon: IconButton(
                         icon: Icon(_obscure ? Icons.visibility_off : Icons.visibility),
                         onPressed: () => setState(() => _obscure = !_obscure),
@@ -87,25 +104,35 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     validator: (v) => v == null || v.isEmpty ? 'Masukkan password' : null,
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 32),
                   Consumer<AuthProvider>(
                     builder: (_, auth, __) => SizedBox(
                       width: double.infinity,
-                      height: 48,
+                      height: 52,
                       child: ElevatedButton(
                         onPressed: auth.isLoading ? null : _login,
+                        style: ElevatedButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          elevation: 4,
+                          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        ),
                         child: auth.isLoading
-                            ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                            : const Text('Masuk', style: TextStyle(fontSize: 16)),
+                            ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                            : const Text('Masuk'),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
                   TextButton(
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute(builder: (_) => const RegisterScreen()),
                     ),
-                    child: const Text('Belum punya akun? Daftar'),
+                    child: Text(
+                      'Belum punya akun? Daftar',
+                      style: TextStyle(color: Theme.of(context).primaryColor, fontSize: 16),
+                    ),
                   ),
                 ],
               ),

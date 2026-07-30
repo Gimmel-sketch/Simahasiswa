@@ -24,48 +24,91 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final auth = context.watch<AuthProvider>();
     final m = auth.mahasiswa;
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(
+        title: const Text('Profile'),
+        backgroundColor: Theme.of(context).primaryColor,
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
       body: m == null
           ? const LoadingWidget(message: 'Memuat profile...')
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                Center(
-                  child: CircleAvatar(
-                    radius: 40,
-                    backgroundColor: Theme.of(context).primaryColor,
-                    child: Text(m.nama.isNotEmpty ? m.nama[0] : '?', style: const TextStyle(fontSize: 32, color: Colors.white)),
+          : RefreshIndicator(
+              onRefresh: auth.getProfile,
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Center(
+                    child: Column(
+                      children: [
+                        CircleAvatar(
+                          radius: 50, // Slightly larger
+                          backgroundColor: Theme.of(context).primaryColor,
+                          child: Text(
+                            m.nama.isNotEmpty ? m.nama[0] : '?',
+                            style: const TextStyle(fontSize: 40, color: Colors.white, fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          m.nama,
+                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                          textAlign: TextAlign.center,
+                        ),
+                        Text(
+                          m.nim,
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.grey[600]),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
-                _item(context, 'NIM', m.nim),
-                _item(context, 'Nama', m.nama),
-                _item(context, 'Fakultas', m.fakultas ?? '-'),
-                _item(context, 'Prodi', m.prodi ?? '-'),
-                _item(context, 'Semester', '${m.semester ?? "-"}'),
-                _item(context, 'Angkatan', m.angkatan ?? '-'),
-                _item(context, 'Status', m.status ?? '-'),
-                _item(context, 'Email', m.email ?? '-'),
-                _item(context, 'No. HP', m.noHp ?? '-'),
-                _item(context, 'Tempat Lahir', m.tempatLahir ?? '-'),
-                _item(context, 'Tanggal Lahir', m.tanggalLahir ?? '-'),
-                _item(context, 'Jenis Kelamin', m.jenisKelamin ?? '-'),
-                _item(context, 'Agama', m.agama ?? '-'),
-                _item(context, 'NIK', m.nik ?? '-'),
-                _item(context, 'Alamat', m.alamat ?? '-'),
-              ],
+                  const SizedBox(height: 24),
+                  Card(
+                    elevation: 4,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Informasi Pribadi', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                          const Divider(height: 24, thickness: 1),
+                          _buildProfileItem(context, Icons.school, 'Fakultas', m.fakultas ?? '-'),
+                          _buildProfileItem(context, Icons.book, 'Prodi', m.prodi ?? '-'),
+                          _buildProfileItem(context, Icons.calendar_today, 'Semester', '${m.semester ?? "-"}'),
+                          _buildProfileItem(context, Icons.date_range, 'Angkatan', m.angkatan ?? '-'),
+                          _buildProfileItem(context, Icons.verified_user, 'Status', m.status ?? '-'),
+                          _buildProfileItem(context, Icons.email, 'Email', m.email ?? '-'),
+                          _buildProfileItem(context, Icons.phone, 'No. HP', m.noHp ?? '-'),
+                          _buildProfileItem(context, Icons.location_on, 'Tempat Lahir', m.tempatLahir ?? '-'),
+                          _buildProfileItem(context, Icons.cake, 'Tanggal Lahir', m.tanggalLahir ?? '-'),
+                          _buildProfileItem(context, Icons.people, 'Jenis Kelamin', m.jenisKelamin ?? '-'),
+                          _buildProfileItem(context, Icons.church, 'Agama', m.agama ?? '-'),
+                          _buildProfileItem(context, Icons.credit_card, 'NIK', m.nik ?? '-'),
+                          _buildProfileItem(context, Icons.home, 'Alamat', m.alamat ?? '-'),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
     );
   }
 
-  Widget _item(BuildContext context, String label, String value) {
+  Widget _buildProfileItem(BuildContext context, IconData icon, String label, String value) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(width: 120, child: Text(label, style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.grey))),
-          Expanded(child: Text(value)),
+          Icon(icon, size: 20, color: Theme.of(context).primaryColor),
+          const SizedBox(width: 16),
+          SizedBox(
+            width: 100, // Adjusted width for label
+            child: Text(label, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Colors.grey[700])),
+          ),
+          Expanded(child: Text(value, style: Theme.of(context).textTheme.titleMedium)),
         ],
       ),
     );

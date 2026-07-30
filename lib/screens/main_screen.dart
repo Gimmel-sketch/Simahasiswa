@@ -28,16 +28,30 @@ class AppDrawer extends StatelessWidget {
         padding: EdgeInsets.zero,
         children: [
           DrawerHeader(
-            decoration: BoxDecoration(color: Theme.of(context).primaryColor),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                const Icon(Icons.school, size: 48, color: Colors.white),
-                const SizedBox(height: 8),
-                Text('SiMahasiswa', style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.bold)),
-                Text('Aplikasi Mahasiswa', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white70)),
-              ],
+            margin: EdgeInsets.zero,
+            padding: EdgeInsets.zero,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Theme.of(context).primaryColor,
+                  Theme.of(context).primaryColor.withOpacity(0.7),
+                ],
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  const Icon(Icons.school, size: 48, color: Colors.white),
+                  const SizedBox(height: 8),
+                  Text('SiMahasiswa', style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.bold)),
+                  Text('Aplikasi Mahasiswa', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white70)),
+                ],
+              ),
             ),
           ),
           _item(context, Icons.person, 'Profile', const ProfileScreen()),

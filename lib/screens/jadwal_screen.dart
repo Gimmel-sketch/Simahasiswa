@@ -24,7 +24,12 @@ class _JadwalScreenState extends State<JadwalScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Jadwal Perkuliahan')),
+      appBar: AppBar(
+        title: const Text('Jadwal Perkuliahan'),
+        backgroundColor: Theme.of(context).primaryColor,
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
       body: FutureBuilder(
         future: _data,
         builder: (_, snap) {
@@ -43,13 +48,34 @@ class _JadwalScreenState extends State<JadwalScreen> {
               padding: const EdgeInsets.all(8),
               children: grouped.entries.map((entry) {
                 return Card(
-                  margin: const EdgeInsets.symmetric(vertical: 4),
+                  margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                  elevation: 4,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   child: ExpansionTile(
-                    title: Text(entry.key, style: const TextStyle(fontWeight: FontWeight.bold)),
-                    subtitle: Text('${entry.value.length} mata kuliah'),
-                    children: entry.value.map((j) => ListTile(
-                      title: Text(j.namaMk ?? j.kodeMk),
-                      subtitle: Text('${j.jamMulai} - ${j.jamSelesai}  •  ${j.ruangan ?? "-"}  •  ${j.dosen ?? "-"}'),
+                    tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    title: Text(entry.key, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                    subtitle: Text('${entry.value.length} mata kuliah', style: Theme.of(context).textTheme.bodyMedium),
+                    children: entry.value.map((j) => Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).primaryColor.withOpacity(0.05),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        margin: const EdgeInsets.only(bottom: 8),
+                        child: ListTile(
+                          leading: const Icon(Icons.class_, color: Colors.blueAccent),
+                          title: Text(j.namaMk ?? j.kodeMk, style: Theme.of(context).textTheme.titleMedium),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: 4),
+                              Text('${j.jamMulai} - ${j.jamSelesai}', style: Theme.of(context).textTheme.bodyMedium),
+                              Text('${j.ruangan ?? "-"} • ${j.dosen ?? "-"}', style: Theme.of(context).textTheme.bodySmall),
+                            ],
+                          ),
+                        ),
+                      ),
                     )).toList(),
                   ),
                 );

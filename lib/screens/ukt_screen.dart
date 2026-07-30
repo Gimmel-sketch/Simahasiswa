@@ -23,8 +23,13 @@ class _UktScreenState extends State<UktScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Pembayaran UKT')),
-      floatingActionButton: FloatingActionButton(
+      appBar: AppBar(
+        title: const Text('Pembayaran UKT'),
+        backgroundColor: Theme.of(context).primaryColor,
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
+      floatingActionButton: FloatingActionButton.extended(
         heroTag: 'add_ukt',
         onPressed: () async {
           final result = await Navigator.of(context).push<bool>(
@@ -32,7 +37,13 @@ class _UktScreenState extends State<UktScreen> {
           );
           if (result == true) setState(() => _data = context.read<AuthProvider>().getUkt());
         },
-        child: const Icon(Icons.add),
+        label: const Text('Bayar UKT'),
+        icon: const Icon(Icons.add),
+        backgroundColor: Theme.of(context).primaryColor,
+        foregroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
       ),
       body: FutureBuilder(
         future: _data,
@@ -40,26 +51,60 @@ class _UktScreenState extends State<UktScreen> {
           if (snap.connectionState == ConnectionState.waiting) return const LoadingWidget(message: 'Memuat data UKT...');
           if (snap.hasError) return ErrorMessageWidget(message: snap.error.toString(), onRetry: () => setState(() => _data = context.read<AuthProvider>().getUkt()));
           final list = snap.data as List;
-          if (list.isEmpty) return const Center(child: Text('Belum ada pembayaran UKT'));
+          if (list.isEmpty) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.account_balance_wallet, size: 80, color: Colors.grey[400]),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Belum ada pembayaran UKT',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.grey[600]),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Silakan lakukan pembayaran UKT',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey[500]),
+                  ),
+                ],
+              ),
+            );
+          }
           return RefreshIndicator(
             onRefresh: () async => setState(() => _data = context.read<AuthProvider>().getUkt()),
             child: ListView.builder(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(16),
               itemCount: list.length,
               itemBuilder: (_, i) {
                 final u = list[i];
+                final isLunas = u.statusPembayaran == 'Lunas';
+                final statusColor = isLunas ? Colors.green.shade700 : Colors.orange.shade700;
+                final statusIcon = isLunas ? Icons.check_circle : Icons.pending;
                 return Card(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  elevation: 4,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     leading: CircleAvatar(
-                      backgroundColor: u.statusPembayaran == 'Lunas' ? Colors.green.withOpacity(0.2) : Colors.orange.withOpacity(0.2),
-                      child: Icon(
-                        u.statusPembayaran == 'Lunas' ? Icons.check_circle : Icons.pending,
-                        color: u.statusPembayaran == 'Lunas' ? Colors.green : Colors.orange,
-                      ),
+                      backgroundColor: statusColor.withOpacity(0.1),
+                      child: Icon(statusIcon, color: statusColor),
                     ),
-                    title: Text('Semester ${u.semesterDibayar}'),
-                    subtitle: Text('Rp ${_format(u.jumlahBayar)}  •  ${u.tanggalBayar}'),
-                    trailing: Chip(label: Text(u.statusPembayaran)),
+                    title: Text('Semester ${u.semesterDibayar}', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 4),
+                        Text('Rp ${_format(u.jumlahBayar)}', style: Theme.of(context).textTheme.titleSmall),
+                        Text(u.tanggalBayar, style: Theme.of(context).textTheme.bodySmall),
+                      ],
+                    ),
+                    trailing: Chip(
+                      label: Text(u.statusPembayaran, style: TextStyle(color: statusColor, fontSize: 12, fontWeight: FontWeight.bold)),
+                      backgroundColor: statusColor.withOpacity(0.1),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    ),
                   ),
                 );
               },

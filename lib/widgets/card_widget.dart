@@ -16,22 +16,41 @@ class InfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      elevation: 4, // Add elevation for a subtle shadow
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12), // Rounded corners
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween, // Distribute space vertically
           children: [
             Row(
               children: [
-                Icon(icon, size: 20, color: color ?? Theme.of(context).primaryColor),
-                const SizedBox(width: 8),
-                Text(title, style: Theme.of(context).textTheme.bodySmall),
+                Icon(icon, size: 24, color: color ?? Theme.of(context).primaryColor), // Slightly larger icon
+                const SizedBox(width: 12), // More space
+                Expanded( // Allow title to take remaining space
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Colors.grey), // Smaller title, grey color
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
             ),
-            const SizedBox(height: 8),
-            Text(value, style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-            )),
+            const SizedBox(height: 12), // More space
+            Align(
+              alignment: Alignment.bottomRight, // Align value to bottom right
+              child: Text(
+                value,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith( // Larger value text
+                  fontWeight: FontWeight.bold,
+                  color: color ?? Theme.of(context).primaryColor,
+                ),
+                textAlign: TextAlign.end,
+              ),
+            ),
           ],
         ),
       ),

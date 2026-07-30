@@ -59,51 +59,81 @@ class _CreateUktScreenState extends State<CreateUktScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Bayar UKT')),
+      appBar: AppBar(
+        title: const Text('Bayar UKT'),
+        backgroundColor: Theme.of(context).primaryColor,
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            ListTile(
-              leading: const Icon(Icons.calendar_today),
-              title: const Text('Tanggal Bayar'),
-              subtitle: Text(
-                '${_tglBayar.day}/${_tglBayar.month}/${_tglBayar.year}',
-                style: const TextStyle(fontWeight: FontWeight.bold),
+            Card(
+              elevation: 2,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              child: ListTile(
+                leading: Icon(Icons.calendar_today, color: Theme.of(context).primaryColor),
+                title: const Text('Tanggal Bayar'),
+                subtitle: Text(
+                  '${_tglBayar.day}/${_tglBayar.month}/${_tglBayar.year}',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                trailing: const Icon(Icons.edit),
+                onTap: _pickDate,
               ),
-              trailing: const Icon(Icons.edit),
-              onTap: _pickDate,
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _jumlahC,
-              decoration: const InputDecoration(labelText: 'Jumlah Bayar (Rp)', border: OutlineInputBorder(), prefixText: 'Rp '),
+              decoration: InputDecoration(
+                labelText: 'Jumlah Bayar (Rp)',
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                prefixText: 'Rp ',
+                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+              ),
               keyboardType: TextInputType.number,
               validator: (v) => v == null || v.isEmpty ? 'Masukkan jumlah' : null,
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _semesterC,
-              decoration: const InputDecoration(labelText: 'Semester Dibayar', border: OutlineInputBorder()),
+              decoration: InputDecoration(
+                labelText: 'Semester Dibayar',
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+              ),
               keyboardType: TextInputType.number,
               validator: (v) => v == null || v.isEmpty ? 'Masukkan semester' : null,
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
-              decoration: const InputDecoration(labelText: 'Metode Pembayaran', border: OutlineInputBorder()),
+              decoration: InputDecoration(
+                labelText: 'Metode Pembayaran',
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+              ),
               value: _metode,
               items: _metodeList.map((m) => DropdownMenuItem(value: m, child: Text(m))).toList(),
               onChanged: (v) => setState(() => _metode = v!),
             ),
             const SizedBox(height: 24),
             SizedBox(
-              height: 48,
+              height: 52,
+              width: double.infinity,
               child: ElevatedButton(
                 onPressed: _submitting ? null : _submit,
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  elevation: 4,
+                  textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
                 child: _submitting
-                    ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('Simpan Pembayaran', style: TextStyle(fontSize: 16)),
+                    ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                    : const Text('Simpan Pembayaran'),
               ),
             ),
           ],
