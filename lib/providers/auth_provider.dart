@@ -95,9 +95,19 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> getProfile() async {
-    final data = await _api.get(ApiConfig.profile);
-    _mahasiswa = Mahasiswa.fromJson(data);
+    _isLoading = true;
+    _error = null;
     notifyListeners();
+    try {
+      final data = await _api.get(ApiConfig.profile);
+      _mahasiswa = Mahasiswa.fromJson(data);
+      _isLoading = false;
+      notifyListeners();
+    } catch (e) {
+      _isLoading = false;
+      _error = e.toString();
+      notifyListeners();
+    }
   }
 
   Future<List<Krs>> getKrs() async {

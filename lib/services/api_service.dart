@@ -33,6 +33,7 @@ class ApiService {
     final headers = <String, String>{
       'Accept': 'application/json',
       'Content-Type': 'application/json',
+      'ngrok-skip-browser-warning': 'true',
     };
     if (withAuth) {
       final t = await token;

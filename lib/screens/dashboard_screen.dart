@@ -60,7 +60,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
       body: m == null
           ? auth.isLoading
               ? const LoadingWidget(message: 'Memuat data...')
-              : const ErrorMessageWidget(message: 'Gagal memuat data')
+              : ErrorMessageWidget(
+                  message: 'Gagal memuat data',
+                  onRetry: () => context.read<AuthProvider>().getProfile(),
+                )
           : RefreshIndicator(
               onRefresh: auth.getProfile,
               child: ListView(

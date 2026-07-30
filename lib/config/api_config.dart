@@ -1,11 +1,6 @@
-import 'package:flutter/foundation.dart';
-
 class ApiConfig {
   static String get baseUrl {
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:8000';
-    }
-    return 'http://localhost:8000';
+    return 'https://payment-sufferer-vagueness.ngrok-free.dev';
   }
 
   static const String login = '/api/login';
