@@ -35,7 +35,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> register(String name, String email, String password, String passwordConfirmation) async {
+  Future<bool> register(String name, String email, String password, String passwordConfirmation, String nim) async {
     _isLoading = true;
     _error = null;
     notifyListeners();
@@ -46,6 +46,7 @@ class AuthProvider extends ChangeNotifier {
         'email': email,
         'password': password,
         'password_confirmation': passwordConfirmation,
+        'nim': nim,
       });
       await _api.setToken(data['token']);
       _isLoggedIn = true;

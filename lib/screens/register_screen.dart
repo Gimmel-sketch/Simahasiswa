@@ -13,6 +13,7 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameC = TextEditingController();
+  final _nimC = TextEditingController();
   final _emailC = TextEditingController();
   final _passC = TextEditingController();
   final _confirmC = TextEditingController();
@@ -22,6 +23,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   void dispose() {
     _nameC.dispose();
+    _nimC.dispose();
     _emailC.dispose();
     _passC.dispose();
     _confirmC.dispose();
@@ -36,6 +38,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       _emailC.text,
       _passC.text,
       _confirmC.text,
+      _nimC.text,
     );
     if (!mounted) return;
     if (success) {
@@ -79,6 +82,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       border: OutlineInputBorder(),
                     ),
                     validator: (v) => v == null || v.isEmpty ? 'Masukkan nama lengkap' : null,
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _nimC,
+                    decoration: const InputDecoration(
+                      labelText: 'NIM',
+                      prefixIcon: Icon(Icons.badge),
+                      border: OutlineInputBorder(),
+                    ),
+                    keyboardType: TextInputType.text,
+                    validator: (v) => v == null || v.isEmpty ? 'Masukkan NIM' : null,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
